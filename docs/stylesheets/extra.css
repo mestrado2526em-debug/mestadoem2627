@@ -1,0 +1,110 @@
+/* Extra CSS – cores Uni-CV e personalização */
+
+:root {
+  --md-primary-fg-color: #ab162b;          /* Tamarillo / vermelho Uni-CV */
+  --md-primary-fg-color--light: #c73a4e;
+  --md-primary-fg-color--dark: #8a1022;
+  --md-accent-fg-color: #46a5df;           /* Picton Blue */
+  --md-accent-fg-color--transparent: rgba(70, 165, 223, 0.1);
+}
+
+/* Mais limpo no telemóvel */
+@media (max-width: 600px) {
+  .md-content {
+    padding-top: 0.5rem;
+  }
+  .home-banner {
+    display: none; /* segurança extra */
+  }
+  img[src*="logo"] {
+    width: 120px !important;
+    margin-bottom: 0.5rem;
+  }
+  .md-typeset h1 {
+    margin-top: 0.5rem;
+    font-size: 1.6rem;
+  }
+  .md-typeset .grid.cards {
+    margin: 1rem 0;
+  }
+  .md-typeset .grid.cards > ul > li {
+    margin-bottom: 0.6rem;
+  }
+  .admonition {
+    margin: 0.8rem 0;
+    padding: 0.6rem 0.8rem;
+  }
+}
+
+/* Barra de tabs mais limpa */
+.md-tabs {
+  background: var(--md-primary-fg-color);
+}
+.md-tabs__link {
+  color: rgba(255,255,255,0.85);
+  font-weight: 500;
+}
+.md-tabs__link--active,
+.md-tabs__link:hover {
+  color: white;
+}
+@media (max-width: 600px) {
+  .md-tabs__list {
+    font-size: 0.85rem;
+  }
+}
+
+/* Cards mais personalizadas */
+.md-typeset .grid.cards > ul > li {
+  border-radius: 10px;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.md-typeset .grid.cards > ul > li:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+  border-color: var(--md-accent-fg-color);
+}
+
+/* Navegação anterior/próxima – estilo botão */
+.nav-aulas {
+  display: flex;
+  justify-content: space-between;
+  margin: 2.5rem 0;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.nav-aulas a {
+  padding: 0.75rem 1.4rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.nav-aulas .prev {
+  background: var(--md-default-fg-color--lightest);
+  color: var(--md-default-fg-color);
+  border: 1px solid var(--md-default-fg-color--lighter);
+}
+.nav-aulas .next {
+  background: var(--md-primary-fg-color);
+  color: white;
+  margin-left: auto;
+}
+.nav-aulas .next:hover {
+  background: var(--md-primary-fg-color--dark);
+  transform: translateY(-1px);
+}
+.nav-aulas .prev:hover {
+  background: var(--md-accent-fg-color--transparent);
+  border-color: var(--md-accent-fg-color);
+}
+
+/* Estado com cores Uni-CV */
+.estado-lecionada { color: #28a745; }
+.estado-materiais { color: #ff9800; }
+.estado-prevista { color: #9e9e9e; }
